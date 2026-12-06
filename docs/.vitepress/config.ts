@@ -51,6 +51,7 @@ export default defineConfig({
             { text: "P10: Indexing Agent History", link: "/projects/p10-history-index" },
             { text: "P11: Subagents", link: "/projects/p11-subagents" },
             { text: "P12: Goal Scaffolding", link: "/projects/p12-goal-scaffolding" },
+            { text: "P13: Swarm Coordination", link: "/projects/p13-swarm-coordination" },
           ],
         },
       ],

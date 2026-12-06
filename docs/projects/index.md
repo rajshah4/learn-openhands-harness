@@ -19,6 +19,7 @@ The projects are the runnable heart of the course. Each one changes one harness 
 | [P10: Indexing Agent History](/projects/p10-history-index) | Add a database/index over conversation traces |
 | [P11: Subagents](/projects/p11-subagents) | When do subagents make sense? |
 | [P12: Goal Scaffolding](/projects/p12-goal-scaffolding) | Make long-running goals verifiable |
+| [P13: Swarm Coordination](/projects/p13-swarm-coordination) | Measure how workers share findings and build on accepted patches |
 
 ## How To Work
 

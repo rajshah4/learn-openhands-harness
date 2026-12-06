@@ -1,8 +1,8 @@
 # Projects: Learning Path
 
-Seven cumulative projects plus five advanced extensions. P01-P07 each change one harness lever and produce a config artifact that carries forward. By P07 you'll have a runnable `harness.py` and an agent-trace evaluation record that wires together everything you kept: your trace-reading checklist, model routing, retrieval decision, decomposition plan, memory policy, security profile, sandbox, and critic. P08 asks whether dynamic workflows can reduce orchestration code without hiding too much control inside the model. P09 returns to model routing as a measured benchmark with escalation. P10 indexes unbounded agent history. P11 measures the subagent context boundary. P12 turns long-running goals into goal scaffolds with criteria, verifiers, budgets, and envelopes.
+Seven cumulative projects plus six advanced extensions. P01-P07 each change one harness lever and produce a config artifact that carries forward. By P07 you'll have a runnable `harness.py` and an agent-trace evaluation record that wires together everything you kept: your trace-reading checklist, model routing, retrieval decision, decomposition plan, memory policy, security profile, sandbox, and critic. P08 asks whether dynamic workflows can reduce orchestration code without hiding too much control inside the model. P09 returns to model routing as a measured benchmark with escalation. P10 indexes unbounded agent history. P11 measures the subagent context boundary. P12 turns long-running goals into goal scaffolds with criteria, verifiers, budgets, and envelopes. P13 compares ways for a swarm to coordinate across rounds.
 
-If you're using this as a first learning path, treat P01-P05 as the core concepts. P06-P07 are the advanced path where safety, verification, and composition start looking like production harness design. P08-P12 are optional until you are comfortable reading traces from multi-step work.
+If you're using this as a first learning path, treat P01-P05 as the core concepts. P06-P07 are the advanced path where safety, verification, and composition start looking like production harness design. P08-P13 are optional until you are comfortable reading traces from multi-step work.
 
 The pattern is behavior first: decide what agent behavior you want, change the smallest harness surface that could affect it, then observe whether the trace changed.
 
@@ -94,10 +94,13 @@ PROJECT EVOLUTION (OpenHands harness)
   P12  Goal scaffolding               → MAKE "DONE" PROVABLE
                                        keep: goal scaffold
                                              + verifier/evidence policy
+       v
+  P13  Swarm coordination             → MEASURE WHAT ANOTHER ROUND BUYS
+                                       keep: coordination policy
 
   Each project produces a concrete artifact.
   P07 is where the core artifacts merge into one runnable harness.
-  P08-P12 are advanced extensions.
+  P08-P13 are advanced extensions.
 ```
 
 ---
@@ -305,6 +308,12 @@ Prompt: "Find every place VITE_BACKEND_HOST and VITE_BACKEND_BASE_URL are read o
 ```
 
 Three runs is barely a signal; ten is convincing; thirty is real. Pick a budget and stick to it.
+
+---
+
+## P13: Swarm Coordination
+
+Compare a coordinator every round, a shared Worklog with one lead checkpoint, and a worker-led Worklog. Score the same planner after each round and measure what additional time and tokens bought. [Start P13](p13-swarm-coordination/)
 
 ---
 
