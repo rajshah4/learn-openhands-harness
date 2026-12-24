@@ -24,12 +24,21 @@ NAMES = {'openhands': 'Workshop-OpenHands', 'pi': 'Workshop-Pi', 'opencode': 'Wo
 ROOT = Path(__file__).resolve().parent
 
 
+def header_safe(key):
+    # http.client echoes a malformed header value in its error, so reject it first.
+    if not (key.isascii() and key.isprintable()):
+        raise ValueError('The key contains line breaks or unsupported characters. Copy it again.')
+    return key
+
+
 class Canvas:
     def __init__(self, url, key_file):
         self.url = url.rstrip('/')
-        if urllib.parse.urlparse(self.url).hostname not in ('localhost', '127.0.0.1', '::1'):
+        parsed = urllib.parse.urlsplit(self.url)
+        if (parsed.scheme not in ('http', 'https') or '@' in parsed.netloc
+                or parsed.hostname not in ('localhost', '127.0.0.1', '::1')):
             raise ValueError('Use a local Canvas backend on localhost or 127.0.0.1.')
-        self.key = key_file.expanduser().read_text().strip()
+        self.key = header_safe(key_file.expanduser().read_text().strip())
 
     def request(self, method, path, payload=None, raw=False):
         req = urllib.request.Request(self.url + path, method=method,
@@ -100,7 +109,7 @@ def prepare_files(args):
 def show_files(args):
     commands = prepare_files(args)
     print('Provider files prepared. No credentials requested; no Canvas settings changed.')
-    print('In Canvas, add secret ' + SECRET + ', then create the profiles on the setup page.')
+    print('In Canvas, add secret ODSC_LLM_API_KEY, then create the profiles on the setup page.')
     for harness, command in commands.items():
         print('\n' + NAMES[harness] + ' Command (copy this entire line):\n' + command)
     print('\nModel for both ACP profiles: openhands/' + args.model)
@@ -111,7 +120,7 @@ def configure(args, canvas):
            if args.use_canvas_key else getpass.getpass('Paste your OpenHands LLM API Key (hidden): ').strip())
     if not key:
         raise ValueError('No key supplied.')
-    model_access(args.base_url, key, args.model)
+    model_access(args.base_url, header_safe(key), args.model)
     commands = prepare_files(args)
     config = args.config_dir.expanduser().resolve()
     canvas.request('PUT', '/api/settings/secrets', {'name': SECRET, 'value': key,
