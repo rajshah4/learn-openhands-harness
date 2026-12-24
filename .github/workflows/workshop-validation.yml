@@ -1,0 +1,30 @@
+name: Workshop validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "workshops/odsc-2026/labs/**"
+      - ".github/workflows/workshop-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Workshop validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install workshop requirements
+        run: python -m pip install -r workshops/odsc-2026/labs/requirements.txt
+      - name: Validate workshop package
+        run: env -u GITHUB_TOKEN PYTHONDONTWRITEBYTECODE=1 python workshops/odsc-2026/labs/validate_package.py

@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parent
 
 def command(*args,expected=0):
@@ -128,7 +129,9 @@ def browse_next(items, cursor=None, per_page=20):
                 return {'number':16860,'title':'Example','body':'Automated: tests passed','html_url':'https://example.invalid/pr'}
             module.github_get=github_get
             result=module.get_pull_request_evidence_bundle('OpenHands','OpenHands',16860)
-            assert result and 'https://example.invalid' in json.dumps(result)
+            urls=[result['pull_request']['html_url'],*(item['blob_url'] for item in result['files'])]
+            assert [(u.scheme,u.netloc,u.path) for u in map(urlsplit,urls)]==[
+                ('https','example.invalid',path) for path in ('/pr','/a','/test')],urls
     asyncio.run(mcp_check());counts+=6
     print(json.dumps({'passed':True,'calibration_checks':counts,'live_model_calls':0}))
 
